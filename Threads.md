@@ -1,4 +1,4 @@
-/* simpe thread creation */
+``/* simpe thread creation */
 
   1 #include <stdio.h>
   2 #include <pthread.h>

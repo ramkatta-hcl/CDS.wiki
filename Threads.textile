@@ -1,32 +1,32 @@
-``/* simpe thread creation */
+/* simpe thread creation */
 
-  1 #include <stdio.h>
-  2 #include <pthread.h>
-  3 #include <stdlib.h>
-  4 
-  5 void *thread_function() {
-  6     printf("I am in thread\n");
-  7 }
-  8 
-  9 int main() {
- 10 
- 11     pthread_t id;
- 12     int ret;
- 13     void *thread_result;
- 14 
- 15     ret = pthread_create(&id, NULL, &thread_function, NULL);
- 16     if (ret!=0) {
- 17         printf("Thread creation failed\n");
- 18     } else {
- 19         printf("Thread creation success full\n");
- 20     }
- 21     printf("I am in main\n");
- 22     ret = pthread_join(id, &thread_result);
- 23     if (ret!=0) {
- 24         printf("Thread join failed\n");
- 25         exit(0);
- 26     }
- 27 }
+#include <stdio.h>
+#include <pthread.h>
+#include <stdlib.h>
+
+void *thread_function() {
+    printf("I am in thread\n");
+}
+
+int main() {
+
+    pthread_t id;
+    int ret;
+    void *thread_result;
+
+    ret = pthread_create(&id, NULL, &thread_function, NULL);
+    if (ret!=0) {
+        printf("Thread creation failed\n");
+    } else {
+        printf("Thread creation success full\n");
+    }
+    printf("I am in main\n");
+    ret = pthread_join(id, &thread_result);
+    if (ret!=0) {
+        printf("Thread join failed\n");
+        exit(0);
+    }
+}
 
 bgl-ads-938:655> gcc thread1.c -lpthread
 bgl-ads-938:656> 
